@@ -20,3 +20,12 @@
 --
 -- Your thinking:
 --
+
+
+SELECT s.staff_id, s.first_name, s.last_name, COUNT(o.order_id) AS total_orders
+FROM Staff s
+JOIN Orders o ON s.staff_id = o.staff_id
+GROUP BY s.staff_id, s.first_name, s.last_name
+ORDER BY total_orders DESC;
+
+

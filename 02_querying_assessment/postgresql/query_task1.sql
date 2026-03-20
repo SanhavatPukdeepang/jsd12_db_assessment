@@ -18,3 +18,7 @@
 --
 -- Your thinking:
 --
+
+SELECT name, price 
+FROM MenuItems
+WHERE category = 'Side';

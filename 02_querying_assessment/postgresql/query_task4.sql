@@ -18,3 +18,9 @@
 --
 -- Your thinking:
 --
+
+SELECT i.ingredient_id, i.name
+FROM Ingredients i
+JOIN Suppliers s ON i.ingredient_id = i.supplier_id
+WHERE s.name = 'Freshest Farm Produce';
+

@@ -18,3 +18,7 @@
 --
 -- Your thinking:
 --
+
+SELECT first_name, role 
+FROM Staff
+WHERE role = 'Cook'
