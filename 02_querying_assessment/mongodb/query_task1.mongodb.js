@@ -18,3 +18,11 @@
 //
 // Your thinking:
 //
+use("chrome-burger-db");
+// db.menu_items.find({ price: { $lt: 10.0 } }, { name: 1, price: 1, _id: 0 });
+
+// หาเมนูที่มีราคาต่ำกว่า 10 ดอลลาร์
+// ใช้ข้อมูลจาก collection MenuItems
+// และใช้คำสั่ง find() พร้อมเงื่อนไข price < 10 โดยใช้ $lt
+
+db.menu_items.find({price:{ $lt: 10.0}},{name:1, price:1, _id: 0})

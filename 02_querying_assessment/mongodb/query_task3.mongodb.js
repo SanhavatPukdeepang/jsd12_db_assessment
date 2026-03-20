@@ -18,3 +18,13 @@
 //
 // Your thinking:
 //
+
+use("chrome-burger-db");
+db.ingredients.find(
+  { stock_level: { $gte: 100 } },
+  { name: 1, stock_level: 1, _id: 0 }
+);
+
+// หา ingredient ที่มี stock_level 100 ขึ้นไป
+// ใช้ข้อมูลจาก collection ingredients
+// ใช้คำสั่ง find() พร้อมเงื่อนไข stock_level >= 100

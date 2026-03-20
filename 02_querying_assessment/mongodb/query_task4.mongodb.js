@@ -18,4 +18,22 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+//โจทย์นี้ต้องการหาผลรวมรายได้จากคำสั่งซื้อทั้งหมด
+// โดยใช้ข้อมูลจาก collection orders
+// จะใช้ aggregation framework กับ $group เพื่อรวมค่า total_price
+// ผลลัพธ์ควรเป็น document เดียว พร้อม field total_revenue
+
+db.orders.aggregate([
+  {
+    $group: {
+      _id: null,
+      total_revenue: { $sum: "$total_price" }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      total_revenue: 1
+    }
+  }
+]);

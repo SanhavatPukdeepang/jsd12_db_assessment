@@ -18,4 +18,36 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+// หาคำสั่งซื้อทั้งหมดที่พนักงานชื่อ Jane Doe เป็นคนทำ 
+// ใช้ข้อมูลจาก collection orders อาจอ้างอิง staff 
+// จากนั้นจะกรองเฉพาะของ Jane Doe และแสดงแค่ order_date กับ total_price 
+
+use("chrome-burger-db");
+
+db.orders.aggregate([
+  {
+    $lookup: {
+      from: "staff",
+      localField: "staff_id",
+      foreignField: "staff_id",
+      as: "staff_info"
+    }
+  },
+  {
+    $unwind: "$staff_info"
+  },
+  {
+    $match: {
+      "staff_info.first_name": "Jane",
+      "staff_info.last_name": "Doe"
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      order_date: 1,
+      total_price: 1
+    }
+  }
+]);
+
